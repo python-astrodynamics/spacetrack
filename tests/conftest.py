@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -454,7 +454,7 @@ def cache_mangler_timestamp_overflow(path: Path) -> None:
 
 
 def cache_mangler_timestamp_expired(path: Path) -> None:
-    t = datetime.now(timezone.utc) - PREDICATE_CACHE_EXPIRY_TIME
+    t = datetime.now(UTC) - PREDICATE_CACHE_EXPIRY_TIME
     with open(path, "w") as f:
         json.dump({"version": CACHE_VERSION, "timestamp": t.timestamp(), "data": {}}, f)
 
