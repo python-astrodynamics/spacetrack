@@ -47,7 +47,7 @@ dev = [
     { include-group = "nox" },
     { include-group = "test" },
     { include-group = "towncrier" },
-    "ruff==0.15.16",
+    "ruff==0.17.6",
 ]
 check-sdist = [
     "check-sdist>=1.5.0",
@@ -102,11 +102,11 @@ addopts = ["-r", "s"]
 testpaths = ["tests"]
 
 [tool.ruff.lint]
-select = [
-    "E4", "E7", "E9", "F", # ruff defaults
-    "I", # isort
-    "UP", # pyupgrade
-    "RUF", # ruff
+extend-select = ["RUF", "UP"]
+ignore = [
+    # logbook formats messages with str.format, not %-style
+    "PLE1205",
+    "PLE1206",
 ]
 [tool.doc8]
 ignore-path = ["docs/_build"]

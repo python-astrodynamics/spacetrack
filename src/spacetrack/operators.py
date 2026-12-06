@@ -1,5 +1,6 @@
 import datetime
-from collections.abc import Sequence, Set
+from collections.abc import Sequence
+from collections.abc import Set as AbstractSet
 
 
 def greater_than(value):
@@ -46,7 +47,7 @@ def _stringify_predicate_value(value):
         raise TypeError(
             f"predicate values of type {type(value).__name__!r} are not supported"
         )
-    elif isinstance(value, (Sequence, Set)) and not isinstance(value, str):
+    elif isinstance(value, (Sequence, AbstractSet)) and not isinstance(value, str):
         return ",".join(_stringify_predicate_value(x) for x in value)
     elif isinstance(value, datetime.datetime):
         if value.tzinfo is not None:
