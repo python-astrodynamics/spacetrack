@@ -79,7 +79,7 @@ def test_generic_request_exceptions(client, mock_auth, mock_predicates_empty):
         client.generic_request(class_="nonsense", controller="basicspacedata")
 
     with pytest.raises(AttributeError):
-        client.basicspacedata.blahblah
+        client.basicspacedata.blahblah  # noqa: B018
 
 
 def test_get_predicates_exceptions(client):
@@ -620,9 +620,8 @@ def test_expired_session_upload_not_retried(client, httpx2_mock, mock_auth):
 
     # A non-seekable stream cannot be sent again, so there is no transparent
     # retry and the error propagates.
-    with os.fdopen(read_fd, "rb") as stream:
-        with pytest.raises(httpx2.HTTPStatusError):
-            client.upload(folder_id=123, file=stream)
+    with os.fdopen(read_fd, "rb") as stream, pytest.raises(httpx2.HTTPStatusError):
+        client.upload(folder_id=123, file=stream)
 
     assert len(httpx2_mock.get_requests(method="POST", url=url)) == 1
 
@@ -984,7 +983,7 @@ def test_modeldef_cache(httpx2_mock, mock_auth, cache_file_mangler):
 
 
 def test_unknown_event(client):
-    with pytest.raises(RuntimeError, match="Unknown event type"):
+    with pytest.raises(TypeError, match="Unknown event type"):
         client._handle_event(object())
 
 

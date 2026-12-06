@@ -283,5 +283,5 @@ async def test_custom_cache_path(httpx2_mock, tmp_path):
 
 
 async def test_unknown_event(client):
-    with pytest.raises(RuntimeError, match="Unknown event type"):
+    with pytest.raises(TypeError, match="Unknown event type"):
         await client._handle_event(object())

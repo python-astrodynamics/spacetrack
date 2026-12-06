@@ -334,8 +334,8 @@ class SpaceTrackClient:
 
         self._authenticated = False
         self._auth_lock = self._create_auth_lock()
-        self._predicates = dict()
-        self._controller_proxies = dict()
+        self._predicates = {}
+        self._controller_proxies = {}
 
         # From https://www.space-track.org/documentation#/api:
         #   Space-track throttles API use in order to maintain consistent
@@ -396,7 +396,7 @@ class SpaceTrackClient:
         self.client.base_url = url
         # The session cookie and predicate metadata are host-specific.
         self._authenticated = False
-        self._predicates = dict()
+        self._predicates = {}
 
     def _handle_event(self, event):
         if isinstance(event, NormalRequest):
@@ -424,7 +424,7 @@ class SpaceTrackClient:
         elif isinstance(event, RunBlocking):
             return event.func()
         else:
-            raise RuntimeError(f"Unknown event type: {type(event)}")
+            raise TypeError(f"Unknown event type: {type(event)}")
 
     def _run_event_generator(self, g):
         # Start generator by sending in None
@@ -463,9 +463,11 @@ class SpaceTrackClient:
 
             # If login failed, we get a JSON response with {'Login': 'Failed'}
             resp_data = resp.json()
-            if isinstance(resp_data, Mapping):
-                if resp_data.get("Login", None) == "Failed":
-                    raise AuthenticationError()
+            if (
+                isinstance(resp_data, Mapping)
+                and resp_data.get("Login", None) == "Failed"
+            ):
+                raise AuthenticationError()
 
             self._authenticated = True
         finally:
@@ -571,7 +573,7 @@ class SpaceTrackClient:
             valid_fields |= self.offline_predicates[(class_, controller)]
 
         valid_params = self.param_fields.get((class_, controller), set())
-        params = dict()
+        params = {}
 
         if (
             controller in self.deprecated_controllers
@@ -913,8 +915,7 @@ class SpaceTrackClient:
         for controller, classes in self.request_controllers.items():
             if class_ in classes:
                 return controller
-        else:
-            raise ValueError(f"Unknown request class {class_!r}")
+        raise ValueError(f"Unknown request class {class_!r}")
 
     def _download_predicate_data_generator(self, class_, controller):
         yield from self._auth_generator()

@@ -129,7 +129,7 @@ class AsyncSpaceTrackClient(SpaceTrackClient):
         elif isinstance(event, RunBlocking):
             return await anyio.to_thread.run_sync(event.func)
         else:
-            raise RuntimeError(f"Unknown event type: {type(event)}")
+            raise TypeError(f"Unknown event type: {type(event)}")
 
     async def _run_event_generator(self, g):
         # Start generator by sending in None
