@@ -1,14 +1,13 @@
 import hashlib
 import json
 import re
-import sys
 import threading
 import time
 import warnings
 import weakref
 from collections import OrderedDict
 from collections.abc import Callable, Mapping
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from functools import partial
 from json import JSONDecodeError
 from pathlib import Path
@@ -29,11 +28,6 @@ from rush.stores.dictionary import DictionaryStore as RushDictionaryStore
 from rush.throttle import Throttle
 
 from .operators import _stringify_predicate_value
-
-if sys.version_info >= (3, 11):
-    isoparse = datetime.fromisoformat
-else:
-    from dateutil.parser import isoparse
 
 logger = Logger("spacetrack")
 
@@ -165,9 +159,9 @@ class Predicate(ReprHelperMixin):
         elif self.type_ == "int":
             return int(value)
         elif self.type_ == "datetime":
-            return isoparse(value)
+            return datetime.fromisoformat(value)
         elif self.type_ == "date":
-            return isoparse(value).date()
+            return datetime.fromisoformat(value).date()
         else:
             return value
 
@@ -995,7 +989,7 @@ class SpaceTrackClient:
 
     def _write_cache_file(self, cache_file: Path, data: object) -> None:
         cache_data = {
-            "timestamp": datetime.now(timezone.utc).timestamp(),
+            "timestamp": datetime.now(UTC).timestamp(),
             "version": CACHE_VERSION,
             "data": data,
         }
@@ -1032,11 +1026,11 @@ class SpaceTrackClient:
                 return
 
             try:
-                created_at = datetime.fromtimestamp(timestamp, timezone.utc)
+                created_at = datetime.fromtimestamp(timestamp, UTC)
             except (ValueError, OverflowError):
                 return
 
-            if created_at + expiry_time < datetime.now(timezone.utc):
+            if created_at + expiry_time < datetime.now(UTC):
                 return
 
         return cache_data.get("data")

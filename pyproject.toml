@@ -7,7 +7,7 @@ name = "spacetrack"
 version = "2.1.0"
 description = "Python client for space-track.org"
 readme = "README.rst"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [
     { name = "Frazer McLean", email = "frazer@frazermclean.co.uk" },
@@ -15,7 +15,6 @@ authors = [
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -29,7 +28,6 @@ dependencies = [
     "logbook>=1.10.1",
     "outcome>=1.3.0.post0",
     "platformdirs>=4.3.6",
-    "python-dateutil>=2.9.0.post0; python_version < '3.11'",
     "represent>=2.1",
     "rush>=2021.4.0",
 ]
