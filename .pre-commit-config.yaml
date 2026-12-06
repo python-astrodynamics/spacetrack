@@ -19,7 +19,7 @@ repos:
       - id: doc8
         exclude: README\.rst
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.16 # also update pyproject.toml
+    rev: v0.17.6 # also update pyproject.toml
     hooks:
       - id: ruff-check
         args: [--fix]
