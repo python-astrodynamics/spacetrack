@@ -102,7 +102,7 @@ addopts = ["-r", "s"]
 testpaths = ["tests"]
 
 [tool.ruff.lint]
-extend-select = ["RUF", "UP"]
+extend-select = ["RUF"]
 ignore = [
     # logbook formats messages with str.format, not %-style
     "PLE1205",
