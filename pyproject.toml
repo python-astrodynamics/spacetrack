@@ -98,7 +98,10 @@ addopts = ["-r", "s"]
 testpaths = ["tests"]
 
 [tool.ruff.lint]
-extend-select = ["RUF"]
+extend-select = [
+    "RUF", # ruff
+    "TC006", # flake8-type-checking
+]
 ignore = [
     # logbook formats messages with str.format, not %-style
     "PLE1205",
