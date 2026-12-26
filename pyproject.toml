@@ -42,7 +42,6 @@ Changelog = "https://spacetrack.readthedocs.io/en/latest/changelog.html"
 dev = [
     { include-group = "check-sdist" },
     { include-group = "coverage" },
-    { include-group = "docs" },
     { include-group = "nox" },
     { include-group = "test" },
     { include-group = "towncrier" },
@@ -72,6 +71,8 @@ towncrier = [
     "towncrier>=25.8.0",
 ]
 
+[tool.uv.dependency-groups]
+docs = { requires-python = ">=3.13" }
 
 [tool.coverage.run]
 branch = true
