@@ -68,6 +68,24 @@ documentation <https://spacetrack.readthedocs.io/en/latest/>`__!
 Development
 ~~~~~~~~~~~
 
+`Install uv <https://docs.astral.sh/uv/getting-started/installation/>`__, then
+run these commands from a clone of the repository:
+
+.. code:: bash
+
+    # Install the development dependencies
+    $ uv sync
+
+    # Run the tests on every supported Python version, or on one of them
+    $ uv run nox -s tests
+    $ uv run nox -s tests-3.13
+
+    # Build the documentation
+    $ uv run nox -s docs
+
+    # Check linting and formatting
+    $ uvx prek run --all-files
+
 spacetrack uses `semantic versioning <https://semver.org>`__.
 
 .. |CI Status| image:: https://github.com/python-astrodynamics/spacetrack/actions/workflows/ci.yml/badge.svg?branch=main
