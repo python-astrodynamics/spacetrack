@@ -103,6 +103,7 @@ ignore = [
     # logbook formats messages with str.format, not %-style
     "PLE1205",
     "PLE1206",
+    "PT031", # makes tests harder to read by moving code out of pytest.warns blocks
 ]
 
 [tool.towncrier]
