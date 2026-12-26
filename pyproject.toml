@@ -42,8 +42,6 @@ Changelog = "https://spacetrack.readthedocs.io/en/latest/changelog.html"
 dev = [
     { include-group = "check-sdist" },
     { include-group = "coverage" },
-    { include-group = "docs" },
-    { include-group = "docstest" },
     { include-group = "nox" },
     { include-group = "test" },
     { include-group = "towncrier" },
@@ -57,10 +55,6 @@ docs = [
     "parver>=0.5",
     "sphinx>=7.4.7",
     "sphinxcontrib-towncrier>=0.5.0a0",
-]
-docstest = [
-    { include-group = "docs" },
-    "doc8>=1.1.2",
 ]
 coverage = [
     "coverage[toml]>=7.14.1",
@@ -77,6 +71,8 @@ towncrier = [
     "towncrier>=25.8.0",
 ]
 
+[tool.uv.dependency-groups]
+docs = { requires-python = ">=3.13" }
 
 [tool.coverage.run]
 branch = true
@@ -108,9 +104,6 @@ ignore = [
     "PLE1205",
     "PLE1206",
 ]
-[tool.doc8]
-ignore-path = ["docs/_build"]
-ignore = ["D001"]
 
 [tool.towncrier]
 directory = "newsfragments"

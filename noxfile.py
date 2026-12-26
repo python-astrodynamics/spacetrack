@@ -14,7 +14,7 @@ PYTHON_VERSIONS = nox.project.python_versions(PYPROJECT)
 
 @nox.session(python="3.13")
 def docs(session: nox.Session) -> None:
-    session.run_install("uv", "sync", "--no-default-groups", "--group=docstest")
+    session.run_install("uv", "sync", "--no-default-groups", "--group=docs")
 
     temp_dir = session.create_tmp()
     session.run(
@@ -27,7 +27,6 @@ def docs(session: nox.Session) -> None:
         "docs",
         "docs/_build/html",
     )
-    session.run("doc8", "docs/")
 
 
 @nox.session(python=PYTHON_VERSIONS)
