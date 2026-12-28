@@ -1,7 +1,7 @@
 spacetrack
 -------------
 
-|PyPI Version| |Documentation| |CI Status| |Coverage| |Python Version| |MIT License|
+|PyPI| |Documentation| |Test coverage| |MIT License|
 
 spacetrack is a Python client for `Space-Track <https://www.space-track.org>`__.
 
@@ -88,15 +88,11 @@ run these commands from a clone of the repository:
 
 spacetrack uses `semantic versioning <https://semver.org>`__.
 
-.. |CI Status| image:: https://github.com/python-astrodynamics/spacetrack/actions/workflows/ci.yml/badge.svg?branch=main
-   :target: https://github.com/python-astrodynamics/spacetrack/actions/workflows/ci.yml
-.. |PyPI Version| image:: https://img.shields.io/pypi/v/spacetrack.svg?style=flat-square
+.. |PyPI| image:: https://img.shields.io/pypi/v/spacetrack.svg
    :target: https://pypi.org/project/spacetrack/
-.. |Python Version| image:: https://img.shields.io/pypi/pyversions/spacetrack.svg?style=flat-square
-   :target: https://pypi.org/project/spacetrack/
-.. |MIT License| image:: https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square
-   :target: https://raw.githubusercontent.com/python-astrodynamics/spacetrack/main/LICENSE.txt
-.. |Coverage| image:: https://codecov.io/gh/python-astrodynamics/spacetrack/branch/main/graph/badge.svg
+.. |Documentation| image:: https://img.shields.io/badge/docs-read%20now-blue.svg
+   :target: https://spacetrack.readthedocs.io/en/stable/
+.. |Test coverage| image:: https://codecov.io/gh/python-astrodynamics/spacetrack/graph/badge.svg
    :target: https://codecov.io/gh/python-astrodynamics/spacetrack
-.. |Documentation| image:: https://readthedocs.org/projects/spacetrack/badge/?version=latest
-   :target: https://spacetrack.readthedocs.io/en/latest/
+.. |MIT License| image:: https://img.shields.io/pypi/l/spacetrack.svg
+   :target: https://raw.githubusercontent.com/python-astrodynamics/spacetrack/main/LICENSE.txt
