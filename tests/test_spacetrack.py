@@ -591,6 +591,7 @@ def test_expired_session_reauthenticates(client, httpx2_mock, mock_gp_predicates
         (("name.txt", b"contents", "text/plain"), True),
         (object(), False),
     ],
+    ids=["bytes", "str", "file", "tuple-file", "tuple-bytes", "unknown"],
 )
 def test_can_resend_file(file, expected):
     assert _can_resend_file(file) is expected
