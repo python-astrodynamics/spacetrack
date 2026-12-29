@@ -94,6 +94,7 @@ exclude_also = [
 ]
 
 [tool.pytest]
+strict = true
 addopts = ["-r", "s"]
 testpaths = ["tests"]
 
