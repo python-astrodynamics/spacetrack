@@ -62,6 +62,9 @@ coverage = [
 nox = [
     "nox>=2026.4.10",
 ]
+release = [
+    "packaging>=26.3",
+]
 test = [
     "httpx2-pytest>=1.0.1",
     "pytest>=9.0.3",
